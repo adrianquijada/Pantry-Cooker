@@ -1,8 +1,3 @@
-// Pantry Cooker - Express backend
-// Serves the static front end in /public and exposes the /api endpoints.
-// Built on the INST377 Week 13 sample app layout. Runs locally with `npm start`
-// and on Vercel through @vercel/node (see vercel.json).
-
 require('dotenv').config();
 const express = require('express');
 const bodyParser = require('body-parser');
@@ -19,8 +14,6 @@ app.get('/', (req, res) => {
   res.sendFile('public/index.html', { root: __dirname });
 });
 
-// ---------- Supabase ----------
-// Created lazily so the server (and tests) can start without credentials.
 let supabase = null;
 function getSupabase() {
   if (supabase) return supabase;
@@ -32,19 +25,17 @@ function getSupabase() {
   supabase = createClient(url, key);
   return supabase;
 }
-// Lets tests swap in a fake client.
+
 function setSupabase(client) {
   supabase = client;
 }
 
-// ---------- Helpers ----------
 async function mealdb(path) {
   const res = await fetch(`${MEALDB_BASE}/${path}`);
   if (!res.ok) throw new Error(`TheMealDB responded with ${res.status}`);
   return res.json();
 }
 
-// TheMealDB wants underscores instead of spaces ("chicken breast" -> "chicken_breast").
 function normalizeIngredient(raw) {
   return String(raw || '')
     .trim()
@@ -67,9 +58,6 @@ function isValidUserId(id) {
   return typeof id === 'string' && /^[a-zA-Z0-9-]{8,64}$/.test(id);
 }
 
-// ---------- External API endpoints (TheMealDB) ----------
-
-// GET /api/ingredients - every ingredient name TheMealDB knows (for search suggestions).
 app.get('/api/ingredients', async (req, res) => {
   try {
     const data = await mealdb('list.php?i=list');
@@ -81,7 +69,6 @@ app.get('/api/ingredients', async (req, res) => {
   }
 });
 
-// GET /api/recipes?ingredient=chicken - recipes that use one ingredient.
 app.get('/api/recipes', async (req, res) => {
   const ingredient = normalizeIngredient(req.query.ingredient);
   if (!ingredient) {
@@ -101,7 +88,6 @@ app.get('/api/recipes', async (req, res) => {
   }
 });
 
-// GET /api/recipes/:id - full details for one recipe.
 app.get('/api/recipes/:id', async (req, res) => {
   const { id } = req.params;
   if (!/^\d+$/.test(id)) {
@@ -128,9 +114,6 @@ app.get('/api/recipes/:id', async (req, res) => {
   }
 });
 
-// ---------- Database endpoints (Supabase) ----------
-
-// GET /api/saved?userId=... - read this user's saved recipes.
 app.get('/api/saved', async (req, res) => {
   const { userId } = req.query;
   if (!isValidUserId(userId)) {
@@ -150,7 +133,6 @@ app.get('/api/saved', async (req, res) => {
   }
 });
 
-// POST /api/saved - write a saved recipe. Body: { userId, mealId, name, photo, category }
 app.post('/api/saved', async (req, res) => {
   const { userId, mealId, name, photo, category } = req.body || {};
   if (!isValidUserId(userId) || !mealId || !name) {
@@ -178,7 +160,6 @@ app.post('/api/saved', async (req, res) => {
   }
 });
 
-// DELETE /api/saved/:mealId?userId=... - remove a saved recipe.
 app.delete('/api/saved/:mealId', async (req, res) => {
   const { userId } = req.query;
   const { mealId } = req.params;
@@ -199,7 +180,6 @@ app.delete('/api/saved/:mealId', async (req, res) => {
   }
 });
 
-// ---------- Start ----------
 const port = process.env.PORT || 3000;
 if (require.main === module) {
   app.listen(port, () => console.log(`App is available on port: ${port}`));
