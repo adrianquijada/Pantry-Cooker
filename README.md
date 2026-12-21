@@ -1,6 +1,6 @@
 # Pantry Cooker
 
-**Live site:** https://YOUR-PROJECT.vercel.app
+**Live site:** https://pantrycooker.vercel.app
 
 ## Description
 

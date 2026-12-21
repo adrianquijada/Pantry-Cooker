@@ -319,23 +319,8 @@ h2 {
 
 
 /* Help page */
-.help {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 40px;
-  align-items: start;
-}
 
-.toc a {
-  display: block;
-  padding: 4px 0;
-  color: #666;
-  text-decoration: none;
-}
 
-.toc a:hover {
-  color: #1a1a1a;
-}
 
 .help-step h2 {
   margin-bottom: 6px;
@@ -346,9 +331,6 @@ h2 {
   color: #444;
 }
 
-.shot {
-  display: none;
-}
 
 .faq .box {
   margin-bottom: 10px;
@@ -378,7 +360,6 @@ h2 {
 /* Phones and small screens */
 @media (max-width: 800px) {
   .detail,
-  .help,
   .saved-layout {
     grid-template-columns: 1fr;
   }
