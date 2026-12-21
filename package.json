@@ -1,0 +1,20 @@
+{
+  "name": "pantry-cooker",
+  "version": "1.0.0",
+  "description": "Find recipes from the ingredients already in your fridge. INST377 final project.",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon -e '*'",
+    "serve": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "body-parser": "^2.4.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "nodemon": "^3.1.14"
+  }
+}

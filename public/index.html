@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantry Cooker - What's in your fridge?</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">🍳</span>Pantry Cooker</a>
+    <nav class="nav">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="about.html" data-page="about">About</a>
+      <a href="help.html" data-page="help">Help</a>
+      <a href="saved.html" data-page="saved">Saved</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>What's in your fridge?</h1>
+      <p>Type an ingredient you already have and get recipes that use it.</p>
+      <form class="search" id="search-form">
+        <input id="search-input" list="ingredient-list" placeholder="e.g. chicken, rice, eggs" aria-label="Ingredient" autocomplete="off" required>
+        <datalist id="ingredient-list"></datalist>
+        <button class="btn btn-dark" type="submit">Search</button>
+      </form>
+      <div class="chips">
+        <span class="mono">Quick picks:</span>
+        <button class="chip" data-ingredient="chicken">Chicken</button>
+        <button class="chip" data-ingredient="rice">Rice</button>
+        <button class="chip" data-ingredient="eggs">Eggs</button>
+        <button class="chip" data-ingredient="pasta">Pasta</button>
+        <button class="chip" data-ingredient="garlic">Garlic</button>
+      </div>
+    </section>
+
+    <section id="results-section" hidden>
+      <div class="results-head">
+        <h2 id="results-title">Results</h2>
+        <span class="mono">Data from TheMealDB API</span>
+      </div>
+      <div class="grid" id="results"></div>
+    </section>
+
+    <section class="saved-box">
+      <div class="results-head">
+        <h2>Your saved recipes</h2>
+      </div>
+      <div class="swiper" id="saved-swiper">
+        <div class="swiper-wrapper" id="saved-strip"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+      <p class="empty" id="saved-empty" hidden>Nothing saved yet. Hit "Save" on any recipe.</p>
+    </section>
+  </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
